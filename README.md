@@ -1,80 +1,84 @@
-# Excel Akış Tasarlama Şablonu
+# Excel Flowchart Generator
 
-Süreç akışlarını tablodan otomatik çizen, makrolu bir Excel şablonu. Adımları ve aralarındaki bağlantıları iki sayfaya yazıyorsunuz, VBA makrosu akış şemasını şekiller ve oklarla kendisi çiziyor. Visio veya başka bir araç gerekmiyor. Akış güncellenecekse tabloyu değiştirip **Akışı yenile** butonuna basmanız yeterli.
+🇬🇧 **English** · 🇹🇷 [Türkçe](README.tr.md)
+
+A macro-enabled Excel template that draws process flowcharts automatically from a table. You list the steps and the connections between them on two sheets, and a VBA macro draws the diagram with shapes and arrows. No Visio or other tools are needed. To update the flow, edit the table and click **Akışı yenile** (Refresh flow).
 
 ![Excel](https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=white)
-![VBA](https://img.shields.io/badge/VBA-makro-5C2D91)
-![İş Analizi](https://img.shields.io/badge/kullan%C4%B1m-s%C3%BCre%C3%A7%20modelleme-orange)
+![VBA](https://img.shields.io/badge/VBA-macro-5C2D91)
+![Business Analysis](https://img.shields.io/badge/use%20case-process%20modeling-orange)
 
-![Akış önizlemesi](docs/akis-onizleme.png)
-*Örnek akış: bir yazılım talebinin alınmasından canlıya geçişe kadarki adımlar (27 adım, 31 bağlantı). Görsel okunabilsin diye üç satıra bölündü; Excel'de akış tek satır halinde çizilir.*
+> The template's interface and sample data are in Turkish. Sheet and column names are translated in the tables below.
 
-## Neden?
+![Flow preview](docs/akis-onizleme.png)
+*Sample flow: the steps of a software request from intake to go-live (27 steps, 31 connections). The image is split into three rows for readability; in Excel the flow is drawn as a single row.*
 
-<!-- TODO (Mert): Bu şablonu hangi ihtiyaçtan yola çıkarak yaptığını 2-3 cümleyle yaz.
-     Örn: "Ekibimizde süreç dokümanları Visio/PowerPoint'te elle çiziliyordu; her değişiklikte
-     şema baştan düzenleniyordu..." Kaç süreçte / kaç kişi tarafından kullanıldığı biliniyorsa ekle. -->
+## Why?
 
-Süreç şemalarını elle çizmek, en küçük değişiklikte kutuları ve okları yeniden düzenlemek demek. Bu şablonda akışın kaynağı bir tablo. Şemayı tablodan makro üretiyor. Böylece:
+<!-- TODO (Mert): Describe in 2-3 sentences the need behind this template.
+     E.g. "Process documents in our team were drawn by hand in Visio/PowerPoint and had to be
+     rearranged after every change..." Add how many processes / people use it, if known. -->
 
-- Adım eklemek ya da çıkarmak bir satır değişikliğiyle hallediliyor.
-- Excel'i olan herkes akışı güncelleyebiliyor, ek lisans gerekmiyor.
-- Sorumlu, açıklama ve doküman linki gibi bilgiler şemanın içinde, adıma tıklayınca görünüyor.
+Drawing process diagrams by hand means rearranging boxes and arrows after even the smallest change. In this template, the table is the source of the flow and the macro generates the diagram from it. As a result:
 
-## Özellikler
+- Adding or removing a step takes a single row change.
+- Anyone with Excel can update the flow, with no extra licenses.
+- Details such as owner, description and document link live inside the diagram and appear when you click a step.
 
-- **Tablodan otomatik çizim:** `Adımlar` ve `Bağlantılar` sayfalarındaki veriden akış şeması oluşturur.
-- **Üç şekil tipi:** Adım (dikdörtgen), Karar (eşkenar dörtgen), Başla/Bitir (oval).
-- **Koşullu oklar:** Karar adımlarından çıkan oklara "Evet / Hayır / Revizyon" gibi etiketler yazılabilir.
-- **Otomatik yerleşim:**
-  - Adımın sütunu, başlangıçtan o adıma giden en uzun yola göre belirlenir.
-  - Bir adımdan birden fazla ok çıkıyorsa en uzun devam eden kol ana hatta kalır, diğerleri yan hatta açılır.
-  - Geriye dönen oklar (revizyon, düzeltme döngüleri) akışın altındaki ayrı bir koridordan çizilir, kutuların üstünden geçmez.
-  - Adımlar arasındaki boşluk, en uzun koşul etiketine göre otomatik genişler.
-- **İki yön:** Soldan sağa veya yukarıdan aşağıya.
-- **Tıklanabilir detay:** Bir adıma tıklayınca sorumlu, açıklama ve link gösterilir. Link varsa açmak isteyip istemediğinizi sorar. Linkli adımlar kalın çerçeveyle çizilir.
-- **Veri doğrulama:** Tekrarlanan veya boşluk içeren ID'ler, boş adım adları ve var olmayan adımlara giden oklar formüllerle işaretlenir.
-- **Görünüm ayarları:** Kutu boyutları, boşluklar, yazı tipi ve boyutu, sorumlunun gösterilip gösterilmeyeceği `Ayarlar` sayfasından değiştirilir. Renkler için hücrelerin dolgu rengini değiştirmek yeterli; makro rengi hücreden okur.
+## Features
 
-## Dosya Yapısı
+- **Automatic drawing from a table:** Builds the flowchart from the data on the `Adımlar` (Steps) and `Bağlantılar` (Connections) sheets.
+- **Three shape types:** Step (rectangle), Decision (diamond), Start/End (oval).
+- **Conditional arrows:** Arrows leaving a decision can carry labels such as "Yes / No / Revision".
+- **Automatic layout:**
+  - Each step's column is determined by the longest path from the start to that step.
+  - When several arrows leave a step, the longest continuing branch stays on the main line and the others open on side lines.
+  - Arrows that loop back (revision or correction cycles) are routed through a separate corridor below the flow, so they never cross the boxes.
+  - Spacing between steps widens automatically to fit the longest condition label.
+- **Two directions:** Left to right or top to bottom.
+- **Clickable details:** Clicking a step shows its owner, description and link. If there is a link, it asks whether to open it. Steps with links are drawn with a bold border.
+- **Data validation:** Formulas flag duplicate IDs or IDs with spaces, empty step names, and arrows pointing to steps that don't exist.
+- **Appearance settings:** Box sizes, spacing, font and size, and whether the owner is shown are set on the `Ayarlar` (Settings) sheet. To change colors, just change a cell's fill color; the macro reads the color from the cell.
 
-| Dosya | İçerik |
+## File Structure
+
+| File | Contents |
 |---|---|
-| `Akis_Tasarlama.xlsm` | Makrosu içinde, örnek akışla birlikte kullanıma hazır şablon |
-| `src/AkisCizim.bas` | VBA modülünün kaynak kodu (incelemek veya başka bir dosyaya aktarmak için) |
-| `docs/akis-onizleme.png` | Örnek akışın görüntüsü |
+| `Akis_Tasarlama.xlsm` | Ready-to-use template with the macro and a sample flow |
+| `src/AkisCizim.bas` | Source code of the VBA module (for review or for importing into another workbook) |
+| `docs/akis-onizleme.png` | Image of the sample flow |
 
-**Çalışma kitabındaki sayfalar:**
+**Sheets in the workbook:**
 
-| Sayfa | Ne yapılır? |
+| Sheet | Purpose |
 |---|---|
-| `Kullanım` | Kurulum ve kullanım talimatları |
-| `Adımlar` | ID, Adım Adı, Şekil, Sorumlu, Açıklama, Link |
-| `Bağlantılar` | Kimden, Kime, Koşul (her ok ayrı bir satır) |
-| `Ayarlar` | Boyut, boşluk, yazı tipi, yön ve renk ayarları |
-| `Akış` | Makronun çizdiği şema |
+| `Kullanım` (Usage) | Setup and usage instructions |
+| `Adımlar` (Steps) | ID, Step name, Shape, Owner, Description, Link |
+| `Bağlantılar` (Connections) | From, To, Condition (one row per arrow) |
+| `Ayarlar` (Settings) | Size, spacing, font, direction and color settings |
+| `Akış` (Flow) | The diagram drawn by the macro |
 
-## Kullanım
+## Usage
 
-1. `Akis_Tasarlama.xlsm` dosyasını indirip açın ve makroları etkinleştirin.
-   - Makrolar engellenirse dosyaya sağ tıklayın → *Özellikler* → *Engellemeyi kaldır*.
-2. `Adımlar` sayfasına adımları girin. ID'ler boşluksuz ve benzersiz olmalı (S01, S02 …).
-3. `Bağlantılar` sayfasına okları girin. Bir adımdan birden fazla ok çıkıyorsa her ok ayrı bir satır olmalı.
-4. `Kontrol` sütunlarında `OK` dışında bir değer varsa ilgili satırı düzeltin.
-5. `Akış` sayfasındaki **Akışı yenile** butonuna basın. İlk kullanımda buton yoksa *Alt+F8 → AkisiCiz → Çalıştır* ile başlatın.
+1. Download and open `Akis_Tasarlama.xlsm`, then enable macros.
+   - If macros are blocked: right-click the file → *Properties* → check *Unblock*.
+2. Enter the steps on the `Adımlar` sheet. IDs must be unique and contain no spaces (S01, S02 …).
+3. Enter the arrows on the `Bağlantılar` sheet. If several arrows leave one step, put each arrow on its own row.
+4. If a `Kontrol` (Check) column shows anything other than `OK`, fix that row.
+5. Click **Akışı yenile** (Refresh flow) on the `Akış` sheet. If the button isn't there on first use, run it via *Alt+F8 → AkisiCiz → Run*.
 
-> Sarı zeminli ve mavi yazılı hücreler doldurulacak alanlardır. Gri zeminli hücrelerde formül var, bunları değiştirmeyin.
+> Cells with a yellow background and blue text are input fields. Cells with a gray background contain formulas; don't change them.
 
-**Makroyu kendi dosyanıza eklemek isterseniz:** Alt+F11 ile VBA düzenleyicisini açın, *File → Import File…* menüsünden `src/AkisCizim.bas` dosyasını seçin. Dosyanızda `Adımlar`, `Bağlantılar`, `Ayarlar` ve `Akış` sayfalarının bulunması gerekir.
+**To add the macro to your own workbook:** Open the VBA editor with Alt+F11 and use *File → Import File…* to select `src/AkisCizim.bas`. Your workbook needs `Adımlar`, `Bağlantılar`, `Ayarlar` and `Akış` sheets.
 
-## Teknik Notlar
+## Technical Notes
 
-- Saf VBA ile yazıldı. Harici kütüphane, eklenti veya referans kullanılmıyor.
-- Yerleşim için bağlantılar bir yönlü çizge olarak ele alınıyor. Önce DFS ile geri dönen kenarlar (döngüler) bulunuyor. Kalan çizgede her adıma en uzun yol mesafesine göre bir sıra (katman) atanıyor. Ardından yan kollar çakışmayacak şekilde boş sütunlara/satırlara yerleştiriliyor.
-- Türkçe karakterler kodda `ChrW()` ile üretiliyor. Bu sayede modül, farklı bölge ayarlarına sahip Excel kurulumlarında da bozulmadan içe aktarılabiliyor.
-- Windows'taki masaüstü Excel için hazırlandı.
-<!-- TODO (Mert): Mac Excel'de test ettiysen buraya ekle. -->
+- Written in pure VBA, with no external libraries, add-ins or references.
+- For layout, the connections are treated as a directed graph. A DFS first detects back edges (loops). In the remaining graph, each step gets a rank (layer) based on its longest-path distance from the start. Side branches are then placed in free columns/rows so they don't overlap.
+- Turkish characters in the code are produced with `ChrW()`, so the module imports cleanly into Excel installations with different regional settings.
+- Built for desktop Excel on Windows.
+<!-- TODO (Mert): Add a note here if you've tested it in Excel for Mac. -->
 
-## Geliştirici
+## Developer
 
 **Mert Akgündüz** · [LinkedIn](https://www.linkedin.com/in/mert-akg%C3%BCnd%C3%BCz-350b02149/) · [GitHub](https://github.com/MertAkg)
